@@ -1,0 +1,14 @@
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\bin\Debug\net8.0-windows\NetCheck.exe
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\bin\Debug\net8.0-windows\NetCheck.deps.json
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\bin\Debug\net8.0-windows\NetCheck.runtimeconfig.json
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\bin\Debug\net8.0-windows\NetCheck.dll
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\bin\Debug\net8.0-windows\NetCheck.pdb
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.AssemblyInfoInputs.cache
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.AssemblyInfo.cs
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.csproj.CoreCompileInputs.cache
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.dll
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\refint\NetCheck.dll
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.pdb
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\NetCheck.genruntimeconfig.cache
+C:\Users\KEREM\OneDrive\Desktop\NetCheck\obj\Debug\net8.0-windows\ref\NetCheck.dll

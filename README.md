@@ -1,54 +1,38 @@
-# NetCheck – Network Diagnostic & Analysis Tool
+# NetCheck
 
-NetCheck, Windows işletim sistemi üzerinde çalışan, bilgisayarın ağ yapılandırmasını incelemek ve bağlantı testleri gerçekleştirmek amacıyla geliştirilen bir masaüstü uygulamasıdır.
+Windows için Türkçe ağ tanılama ve analiz uygulaması (C#, Windows Forms, .NET 8, PowerShell 5.1).
 
-**Geliştirme Teknolojileri**
-- C#
-- Windows Forms
-- .NET 8
-- PowerShell 5.1
+## Modüller
+Dashboard, IP Analizi, Ping Testi (grafikli), DNS Testi, Ağ Adaptörleri, Bağlantı Testi, Raporlama (CSV / PDF).
 
-## Özellikler
+## Mimari
+| Klasör | Görev |
+|---|---|
+| Forms | Ana pencere ve sayfalar |
+| Controls | Bilgi kartı, ping grafiği, ortak kontroller |
+| Models | Veri sınıfları |
+| Services | Ağ, ping, DNS, bağlantı, PowerShell, geçmiş |
+| PowerShell | Uygulamaya gömülen salt okunur betik |
+| Helpers | Tema, biçimlendirme, girdi doğrulama |
+| Resources | Uygulama bildirimi (manifest) |
+| Reports | CSV ve PDF dışa aktarıcılar |
 
-- **Dashboard:** Ağ bağlantısının genel durumunu görüntüleme.
-- **IP Analizi:** IP adresi, ağ geçidi, DNS ve DHCP bilgilerini inceleme.
-- **Ping Testi:** Hedef adreslere bağlantı ve yanıt süresi testi.
-- **DNS Testi:** Alan adı çözümleme kontrolleri.
-- **Ağ Adaptörleri:** Bilgisayardaki ağ adaptörlerini görüntüleme.
-- **Bağlantı Testi:** İnternet erişimini kontrol etme.
-- **Raporlama:** Test sonuçlarını CSV ve PDF olarak dışa aktarma.
-
-## Proje Mimarisi
-
-- `Forms`: Ana pencere ve uygulama sayfaları.
-- `Controls`: Ortak arayüz bileşenleri.
-- `Models`: Veri sınıfları.
-- `Services`: Ağ ve bağlantı işlemleri.
-- `PowerShell`: Windows sistem bilgilerini okuyan betikler.
-- `Helpers`: Yardımcı sınıflar.
-- `Resources`: Uygulama kaynakları.
-- `Reports`: Rapor oluşturma işlemleri.
+Akış: `Forms -> Services -> (.NET API / iphlpapi / PowerShell)`.
 
 ## Güvenlik
+- Ağ ayarı değiştirilmez, yönetici yetkisi istenmez.
+- PowerShell'e kullanıcı girdisi aktarılmaz; yalnızca gömülü betik çalışır (`-EncodedCommand`).
+- Ağ taraması veya cihaz keşfi yapılmaz.
 
-- Ağ ayarlarını değiştirmez.
-- Yönetici yetkisi gerektirmez.
-- Ağ taraması veya cihaz keşfi gerçekleştirmez.
-- Yerel sistem bilgilerini salt okunur şekilde inceler.
+## Dışarıya giden trafik
+- İnternet testi: `http://www.msftconnecttest.com/connecttest.txt` (başarısızsa `1.1.1.1:443`).
+- DNS testi: `www.microsoft.com` veya girdiğiniz ad.
+- Ping: yalnızca girdiğiniz hedef ve varsayılan ağ geçidiniz.
 
-## Kurulum
+## Veriler
+Test geçmişi (IP ve DNS bilgisi dahil, en çok 500 kayıt): `%LOCALAPPDATA%\NetCheck\history.json`.
 
-1. Projeyi bilgisayarınıza indirin.
-2. `NetCheck.sln` dosyasını Visual Studio ile açın.
-3. .NET 8 desteğinin kurulu olduğundan emin olun.
-4. Projeyi derleyip çalıştırın.
+## NuGet
+Harici paket yoktur. PDF için Windows'taki "Microsoft Print to PDF" yazıcısı gerekir.
 
-Kurulum ve test ayrıntıları için `docs` klasöründeki belgeleri inceleyebilirsiniz.
-
-## Proje Durumu
-
-NetCheck aktif geliştirme aşamasındadır. Yeni özellikler ve iyileştirmeler geliştirme sürecinde eklenmektedir.
-
-## Amaç
-
-Bu proje, C# masaüstü uygulama geliştirme, Windows sistem yönetimi ve bilgisayar ağları konularındaki teorik bilgileri uygulamalı çalışmalarla pekiştirmek amacıyla hazırlanmıştır.
+Kurulum: `docs/KURULUM.md` - Testler: `docs/TEST.md`
